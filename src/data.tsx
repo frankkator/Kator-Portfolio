@@ -23,5 +23,16 @@ export const projects: Project [] = [
     color: "Blue and black",
     thumbnail: "https://res.cloudinary.com/wapbiprz/image/upload/v1787837158/nigcomsat-accelerator_-_Google_Chrome_27_08_2026_14_16_26_bdbezi.png", // Replace with a Cloudinary image URL (a webpage URL won't render inside an <img> tag)
   },
+  {
+    id: 2,
+    title: "Found-it Web page",
+    Category: "Assisting page",
+    description: " A page that helps in finding lost item in order to get a reward",
+    tech: ["React", "Typescript", "tailwindcss", "Vite"],
+    demo: "https://my-work-psi-navy.vercel.app/",
+    github: "https://github.com/frankkator/my-work",
+    color: "green and milkly color",
+    thumbnail: "https://res.cloudinary.com/wapbiprz/image/upload/v1795990260/found-it_-_Google_Chrome_29_11_2026_21_49_43_vwzttb.png", 
+  },
   ];
 
