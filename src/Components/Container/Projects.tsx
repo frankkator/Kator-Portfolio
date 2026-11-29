@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import { Pagination, Controller } from "swiper/modules";
-import { ChevronLeft, ChevronRight, ExternalLink, Github } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, Code2 } from "lucide-react";
 
 import { projects } from "../../data";
 
@@ -144,7 +144,7 @@ export default function Projects() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 px-4 py-2 text-sm font-bold uppercase tracking-wide border border-amber-900/40 text-amber-950 hover:bg-amber-900/10 rounded-xl transition-colors"
                         >
-                          <Github size={16} />
+                          <Code2 size={16} />
                           <span>Source Code</span>
                         </a>
                       )}
