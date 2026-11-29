@@ -20,7 +20,7 @@ export default function Projects() {
       className="flex flex-col items-center justify-center min-h-screen w-full bg-[#f0e68c] p-4 md:p-8"
     >
       {/* Container Frame */}
-      <div className="relative flex flex-col items-center w-full max-w-6xl p-6 md:p-12 mt-16 rounded-2xl border border-amber-300 bg-amber-400/30 shadow-2xl backdrop-blur-2xl">
+      <div className="relative flex flex-col items-center w-full max-w-4xl p-6 md:p-12 mt-16 rounded-2xl border border-amber-300 bg-amber-400/30 shadow-2xl backdrop-blur-2xl">
         
         {/* Absolute Section Header Title */}
         <div className="absolute -top-7 flex justify-center items-center border border-amber-200 rounded-xl w-64 h-14 bg-amber-700/80 shadow-lg backdrop-blur-3xl z-10">
@@ -29,11 +29,11 @@ export default function Projects() {
           </h1>
         </div>
 
-        {/* Main Grid: 1 Column on Mobile -> 2 Columns on Large Screens */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 w-full mt-6">
+        {/* Row Layout: Flex Flow Stacked Vertically */}
+        <div className="flex flex-col gap-6 w-full mt-6">
           
-          {/* LEFT CAROUSEL: Project Thumbnails */}
-          <div className="w-full relative rounded-2xl overflow-hidden shadow-xl border border-amber-200 aspect-[4/3] bg-amber-950/20">
+          {/* TOP ROW CAROUSEL: Project Thumbnails */}
+          <div className="w-full relative rounded-2xl overflow-hidden shadow-xl border border-amber-200 h-64 md:h-96 bg-amber-950/20">
             <Swiper
               modules={[Pagination, Controller]}
               onSwiper={setFirstSwiper}
@@ -81,8 +81,8 @@ export default function Projects() {
             </Swiper>
           </div>
 
-          {/* RIGHT CAROUSEL: Explanatory Context Details */}
-          <div className="w-full relative min-h-[300px] lg:min-h-full flex items-center">
+          {/* BOTTOM ROW CAROUSEL: Explanatory Context Details */}
+          <div className="w-full relative">
             <Swiper
               modules={[Controller]}
               onSwiper={setSecondSwiper}
@@ -92,40 +92,39 @@ export default function Projects() {
             >
               {projects.map((project, index) => (
                 <SwiperSlide key={project.id}>
-                  <div className="flex flex-col justify-between h-full p-6 md:p-8 bg-amber-400/40 border border-amber-200 shadow-md rounded-2xl backdrop-blur-md">
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-bold uppercase tracking-widest text-amber-800">
-                          Project {String(index + 1).padStart(2, "0")}
+                  <div className="flex flex-col items-center justify-center p-6 md:p-8 bg-amber-400/40 border border-amber-200 shadow-md rounded-2xl backdrop-blur-md text-center">
+                    
+                    <div className="flex items-center justify-center gap-3 mb-2">
+                      <span className="text-sm font-bold uppercase tracking-widest text-amber-800">
+                        Project {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-amber-200/70 text-amber-900">
+                        {project.category}
+                      </span>
+                    </div>
+
+                    <h2 className="font-frank text-3xl font-extrabold text-amber-950 uppercase">
+                      {project.title}
+                    </h2>
+
+                    <p className="font-custom text-lg text-black/80 font-medium mt-4 leading-relaxed max-w-2xl mx-auto">
+                      {project.description}
+                    </p>
+
+                    {/* Tech Stack Pills List */}
+                    <div className="flex flex-wrap justify-center gap-2 mt-6">
+                      {project.tech.map((techItem, idx) => (
+                        <span
+                          key={idx}
+                          className="px-3 py-1 text-xs font-bold font-frank tracking-wide uppercase border border-amber-300 bg-amber-900 text-amber-50 rounded-full shadow-sm"
+                        >
+                          {techItem}
                         </span>
-                        <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-amber-200/70 text-amber-900">
-                          {project.category}
-                        </span>
-                      </div>
-
-                      <h2 className="font-frank text-3xl font-extrabold text-amber-950 mt-2 uppercase">
-                        {project.title}
-                      </h2>
-
-                      <p className="font-custom text-lg text-black/80 font-medium mt-4 leading-relaxed">
-                        {project.description}
-                      </p>
-
-                      {/* Tech Stack Pills List */}
-                      <div className="flex flex-wrap gap-2 mt-6">
-                        {project.tech.map((techItem, idx) => (
-                          <span
-                            key={idx}
-                            className="px-3 py-1 text-xs font-bold font-frank tracking-wide uppercase border border-amber-300 bg-amber-900 text-amber-50 rounded-full shadow-sm"
-                          >
-                            {techItem}
-                          </span>
-                        ))}
-                      </div>
+                      ))}
                     </div>
 
                     {/* Action Links (Demo & GitHub) */}
-                    <div className="flex flex-wrap items-center gap-4 mt-8 pt-4 border-t border-amber-900/15">
+                    <div className="flex flex-wrap items-center justify-center gap-4 mt-8 pt-4 border-t border-amber-900/15 w-full max-w-md">
                       {project.demo && (
                         <a
                           href={project.demo}
@@ -149,6 +148,7 @@ export default function Projects() {
                         </a>
                       )}
                     </div>
+
                   </div>
                 </SwiperSlide>
               ))}
