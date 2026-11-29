@@ -1,13 +1,15 @@
 export interface Project {
-  id: "";
-  title: "NigComSat accelerator apply page";
-  category: "event page";
-  description: "";
-  tech: "React, Javascript, Vite";
-  demo?: "";
-  github?: "https://github.com/JosephOzomata/NIGCOMSAT-Accelerator";
-  color: "blue";
-  thumbnail: "https://nigcomsat-accelerator.vercel.app/apply";
-},
+    id: "",
+    title: "NigComSat Accelerator Apply Page",
+    category: "Event Page",
+    description:
+      "Dedicated application portal for the NIGCOMSAT Accelerator program.",
+    tech: ["React", "JavaScript", "Vite"],
+    demo: "https://nigcomsat-accelerator.vercel.app/apply",
+    github: "https://github.com/JosephOzomata/NIGCOMSAT-Accelerator",
+    color: "Blue and black",
+    thumbnail: "https://res.cloudinary.com/wapbiprz/image/upload/v1787837158/nigcomsat-accelerator_-_Google_Chrome_27_08_2026_14_16_26_bdbezi.png", // Replace with a Cloudinary image URL (a webpage URL won't render inside an <img> tag)
+  },
+  
 ];
 
