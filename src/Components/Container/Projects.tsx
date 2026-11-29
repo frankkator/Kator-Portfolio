@@ -33,7 +33,7 @@ export default function Projects() {
         <div className="flex flex-col gap-6 w-full mt-6">
           
           {/* TOP ROW CAROUSEL: Project Thumbnails */}
-          <div className="w-full relative rounded-2xl overflow-hidden shadow-xl border border-amber-200 h-64 md:h-96 bg-amber-950/20">
+<div className="w-full relative rounded-2xl overflow-hidden shadow-xl border border-amber-200 aspect-video max-h-[540px] bg-amber-950/20">
             <Swiper
               modules={[Pagination, Controller]}
               onSwiper={setFirstSwiper}
@@ -44,13 +44,13 @@ export default function Projects() {
               {projects.map((project) => (
                 <SwiperSlide key={project.id}>
                   <div
-                    className={`w-full h-full flex items-center justify-center bg-gradient-to-br ${project.color}`}
+                    className={`w-full h-full flex items-center justify-center bg-gradient-to-br ${project.color} p-2 md:p-4`}
                   >
                     {project.thumbnail ? (
                       <img
                         src={project.thumbnail}
                         alt={project.title}
-                        className="w-full h-full object-cover select-none"
+                        className="w-full h-full object-contain rounded-xl shadow-md select-none"
                       />
                     ) : (
                       <div className="text-amber-950 font-bold opacity-40">
@@ -77,6 +77,9 @@ export default function Projects() {
                 className="absolute right-3 top-1/2 -translate-y-1/2 z-20 p-2 bg-amber-950/60 hover:bg-amber-900 border border-amber-200/20 text-amber-50 rounded-full cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity shadow-md"
               >
                 <ChevronRight size={24} />
+              </button>
+            </Swiper>
+          </div>
               </button>
             </Swiper>
           </div>
