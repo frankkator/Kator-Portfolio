@@ -1,19 +1,18 @@
 import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperType } from "swiper";
 import { Pagination, Controller } from "swiper/modules";
 import { ChevronLeft, ChevronRight, ExternalLink, Github } from "lucide-react";
 
-// Import your project data
-import { projects } from "./data"; // Update path to your data file
+import { projects } from "../../data";
 
-// Import Swiper core styles
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/controller";
 
 export default function Projects() {
-  const [firstSwiper, setFirstSwiper] = useState(null);
-  const [secondSwiper, setSecondSwiper] = useState(null);
+  const [firstSwiper, setFirstSwiper] = useState<SwiperType | null>(null);
+  const [secondSwiper, setSecondSwiper] = useState<SwiperType | null>(null);
 
   return (
     <section
