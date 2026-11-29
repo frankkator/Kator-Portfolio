@@ -10,7 +10,8 @@ export interface Project {
   thumbnail: string;
 }
 
-export const Projects = project [] = [ {
+export const Projects: project [] = [ 
+  {
     id: "",
     title: "NigComSat Accelerator Apply Page",
     category: "Event Page",
