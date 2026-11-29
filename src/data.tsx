@@ -26,7 +26,7 @@ export const projects: Project [] = [
   {
     id: 2,
     title: "Found-it Web page",
-    Category: "Assisting page",
+    category: "Assisting page",
     description: " A page that helps in finding lost item in order to get a reward",
     tech: ["React", "Typescript", "tailwindcss", "Vite"],
     demo: "https://my-work-psi-navy.vercel.app/",
