@@ -80,9 +80,7 @@ export default function Projects() {
               </button>
             </Swiper>
           </div>
-              </button>
-            </Swiper>
-          </div>
+              
 
           {/* BOTTOM ROW CAROUSEL: Explanatory Context Details */}
           <div className="w-full relative">
