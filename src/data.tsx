@@ -12,7 +12,7 @@ export interface Project {
 
 export const projects: Project [] = [ 
   {
-    id: "",
+    id: 1,
     title: "NigComSat Accelerator Apply Page",
     category: "Event Page",
     description:
