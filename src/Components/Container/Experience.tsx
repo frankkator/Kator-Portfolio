@@ -19,7 +19,7 @@ const EXPERIENCES: ExperienceItem[] = [
     id: "found-it",
     role: "Full-Stack Developer & Creator",
     company: "Found It",
-    companyUrl: "https://found-it-08.netlify.app",
+    companyUrl: "my-work-inky-mu.vercel.app",
     location: "Abuja, Nigeria",
     period: "2026 — Present",
     type: "Contract",
