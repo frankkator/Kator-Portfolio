@@ -34,5 +34,16 @@ export const projects: Project [] = [
     color: "green and milkly color",
     thumbnail: "https://res.cloudinary.com/wapbiprz/image/upload/v1795990260/found-it_-_Google_Chrome_29_11_2026_21_49_43_vwzttb.png", 
   },
-  ];
+  {
+    id: 3,
+    title: "Nacos landing page",
+    category: "Competition web student org page",
+    description: "an interactive web page meant connect students in a faculty and there respective departments.",
+    tech: ["Next.js", "tailwindcss", "typescript",],
+    demo: "https://web-three-azure-38.vercel.app/",
+    github: "https://github.com/Paul9-0/Web",
+    color: "white and blue",
+    thumbnail: "https://res.cloudinary.com/wapbiprz/image/upload/v1796351924/NACOS_Nile___Computing_Students_Community_-_Google_Chrome_04_12_2026_03_33_04_lzktkh.png",
+  },
+];
 
