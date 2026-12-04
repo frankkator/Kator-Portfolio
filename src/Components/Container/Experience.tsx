@@ -26,7 +26,7 @@ const EXPERIENCES: ExperienceItem[] = [
     summary:
       "Architected and deployed a community-driven lost-and-found web platform enabling users to report items, verify ownership, and coordinate recoveries in real time.",
     highlights: [
-      "Built a responsive React, TypeScript, and Tailwind CSS frontend with Framer Motion animations and dark-mode support.",
+      "Built a responsive React, TypeScript, and Tailwind CSS frontend with Framer Motion animations.",
       "Engineered Supabase authentication (email OTP verification, username login), Row-Level Security policies, and cloud photo storage.",
       "Implemented real-time activity feeds, reward suggestions, and two-way verification workflows between finders and item owners.",
     ],
@@ -68,119 +68,121 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="mx-auto w-full max-w-5xl px-4 py-20 sm:px-6 lg:px-8"
+      className="w-full bg-[#f0e68c] px-4 py-20 sm:px-6 lg:px-8"
     >
-      {/* Section Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.45 }}
-        className="mb-14"
-      >
-        <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-          <Briefcase className="h-3.5 w-3.5" />
-          <span>Experience</span>
-        </span>
-        <h2 className="mt-3 text-3xl font-bold tracking-tight text-stone-900 dark:text-stone-100 sm:text-4xl">
-          Where I&apos;ve Built &amp; Shipped
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm text-stone-600 dark:text-stone-400 sm:text-base">
-          Full-stack products, backend APIs, and community engineering initiatives.
-        </p>
-      </motion.div>
+      <div className="mx-auto max-w-5xl">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.45 }}
+          className="mb-14"
+        >
+          <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/60 bg-amber-500/15 px-3.5 py-1 font-frank text-xs font-bold uppercase tracking-wider text-amber-950">
+            <Briefcase className="h-3.5 w-3.5 text-amber-700" />
+            <span>Experience</span>
+          </span>
+          <h2 className="mt-3 font-frank text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">
+            Where I&apos;ve Built &amp; Shipped
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm text-stone-800/85 sm:text-base">
+            Full-stack products, backend APIs, and community engineering initiatives.
+          </p>
+        </motion.div>
 
-      {/* Vertical Timeline */}
-      <div className="relative border-l border-stone-200 dark:border-stone-800 ml-3 sm:ml-4 space-y-10">
-        {EXPERIENCES.map((exp, index) => (
-          <motion.article
-            key={exp.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: index * 0.08 }}
-            className="relative pl-7 sm:pl-9"
-          >
-            {/* Timeline Node */}
-            <span
-              aria-hidden="true"
-              className="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-emerald-500 bg-white dark:bg-stone-950"
-            />
+        {/* Vertical Timeline */}
+        <div className="relative border-l-2 border-amber-500/60 ml-3 sm:ml-4 space-y-10">
+          {EXPERIENCES.map((exp, index) => (
+            <motion.article
+              key={exp.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
+              className="relative pl-7 sm:pl-9"
+            >
+              {/* Timeline Node */}
+              <span
+                aria-hidden="true"
+                className="absolute -left-[8px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-amber-600 bg-[#f0e68c]"
+              />
 
-            {/* Card */}
-            <div className="rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900/80 p-6 shadow-sm hover:border-emerald-500/40 transition-colors">
-              {/* Top Row: Role, Company, Period */}
-              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-lg font-bold text-stone-900 dark:text-stone-100 sm:text-xl">
-                      {exp.role}
-                    </h3>
-                    <span className="rounded-full bg-stone-100 dark:bg-stone-800 px-2.5 py-0.5 text-[11px] font-semibold text-stone-600 dark:text-stone-300">
-                      {exp.type}
-                    </span>
+              {/* Card */}
+              <div className="rounded-2xl border border-amber-500/60 bg-[#fffdf2]/90 p-6 shadow-md hover:border-amber-600 transition-colors">
+                {/* Top Row: Role, Company, Period */}
+                <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-frank text-lg font-bold text-stone-900 sm:text-xl">
+                        {exp.role}
+                      </h3>
+                      <span className="rounded-full border border-amber-400/70 bg-amber-100/80 px-2.5 py-0.5 font-frank text-[11px] font-bold text-amber-900">
+                        {exp.type}
+                      </span>
+                    </div>
+
+                    <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-amber-800">
+                      {exp.companyUrl ? (
+                        <a
+                          href={exp.companyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-frank hover:underline"
+                        >
+                          <span>{exp.company}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      ) : (
+                        <span className="font-frank">{exp.company}</span>
+                      )}
+
+                      <span className="inline-flex items-center gap-1 text-xs font-medium text-stone-600">
+                        <MapPin className="h-3.5 w-3.5 text-amber-700" />
+                        {exp.location}
+                      </span>
+                    </div>
                   </div>
 
-                  <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium text-emerald-600 dark:text-emerald-400">
-                    {exp.companyUrl ? (
-                      <a
-                        href={exp.companyUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 hover:underline"
-                      >
-                        <span>{exp.company}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
-                    ) : (
-                      <span>{exp.company}</span>
-                    )}
-
-                    <span className="inline-flex items-center gap-1 text-xs text-stone-500 dark:text-stone-400">
-                      <MapPin className="h-3.5 w-3.5" />
-                      {exp.location}
-                    </span>
-                  </div>
+                  <span className="inline-flex items-center gap-1.5 self-start rounded-lg border border-amber-400/70 bg-amber-100/75 px-3 py-1 font-frank text-xs font-bold text-amber-950 shrink-0">
+                    <Calendar className="h-3.5 w-3.5 text-amber-700" />
+                    {exp.period}
+                  </span>
                 </div>
 
-                <span className="inline-flex items-center gap-1.5 self-start rounded-lg bg-stone-100 dark:bg-stone-800/90 px-3 py-1 text-xs font-semibold text-stone-600 dark:text-stone-300 shrink-0">
-                  <Calendar className="h-3.5 w-3.5 text-emerald-500" />
-                  {exp.period}
-                </span>
+                {/* Summary */}
+                <p className="mt-4 text-sm leading-relaxed text-stone-700">
+                  {exp.summary}
+                </p>
+
+                {/* Key Highlights */}
+                <ul className="mt-4 space-y-2">
+                  {exp.highlights.map((item, i) => (
+                    <li
+                      key={i}
+                      className="flex items-start gap-2.5 text-sm text-stone-700"
+                    >
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Tech Stack Pills */}
+                <div className="mt-5 flex flex-wrap gap-2 pt-4 border-t border-amber-300/70">
+                  {exp.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md border border-amber-400/60 bg-amber-200/60 px-2.5 py-1 font-frank text-xs font-semibold text-amber-950"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
-
-              {/* Summary */}
-              <p className="mt-4 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
-                {exp.summary}
-              </p>
-
-              {/* Key Highlights */}
-              <ul className="mt-4 space-y-2">
-                {exp.highlights.map((item, i) => (
-                  <li
-                    key={i}
-                    className="flex items-start gap-2.5 text-sm text-stone-600 dark:text-stone-300"
-                  >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* Tech Stack Pills */}
-              <div className="mt-5 flex flex-wrap gap-2 pt-4 border-t border-stone-100 dark:border-stone-800">
-                {exp.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-md bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </motion.article>
-        ))}
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );
