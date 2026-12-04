@@ -2,7 +2,6 @@ import WelcomePage from "../Components/Container/WelcomePage"
 import Prompts from "../Components/Container/Prompts"
 import Experience from "../Components/Container/Experience"
 import Projects from "../Components/Container/Projects"
-import Goals from "../Components/Container/Goals"
 import Profile from "../Components/Container/Profile"
 import ContactInfo from "../Components/Container/ContactInfo"
 
@@ -28,11 +27,6 @@ const Home = () => {
       {/* 4. Prompts Section */}
       <section id="prompts" className="scroll-mt-24">
         <Prompts />
-      </section>
-
-      {/* 5. Goals Section (Accessible via the Contact Info Dropdown link) */}
-      <section id="goals" className="scroll-mt-24">
-        <Goals />
       </section>
 
       {/* 6. Experience Section (Accessible via the Contact Info Dropdown link) */}
