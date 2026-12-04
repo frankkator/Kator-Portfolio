@@ -133,9 +133,6 @@ export default function NavBar() {
                      <a href="#Contact Info" className="px-4 py-2 text-xl hover:bg-amber-600/50 text-white transition-colors font-frank font-semibold block uppercase" onClick={handleScrollLinkClick}>
                      Contact Info
                      </a>   
-                  <a href="#goals" className="px-4 py-2 text-xl hover:bg-amber-600/50 text-white transition-colors font-frank font-semibold block" onClick={handleScrollLinkClick}>
-                    Goals
-                  </a>
                   <a href="#experience" className="px-4 py-2 text-xl hover:bg-amber-600/50 text-white transition-colors font-frank font-semibold block" onClick={handleScrollLinkClick}>
                     Experience
                   </a> 
