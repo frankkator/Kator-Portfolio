@@ -40,7 +40,7 @@ const PROMPT_SHOWCASES: PromptShowcaseItem[] = [
     id: "Nascos-UI",
     title: "Nascos student organisation web page",
     category: "UI / Full Stack",
-    imageURL: "https://res.cloudinary.com/wapbiprz/image/upload/v1796351924/NACOS_Nile___Computing_Students_Community_-_Google_Chrome_04_12_2026_03_33_04_lzktkh.png",
+    imageUrl: "https://res.cloudinary.com/wapbiprz/image/upload/v1796351924/NACOS_Nile___Computing_Students_Community_-_Google_Chrome_04_12_2026_03_33_04_lzktkh.png",
     promptText: " A web page meant to bring the unity of students", 
     notes: "was done during a competition.",
   },
