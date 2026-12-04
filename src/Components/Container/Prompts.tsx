@@ -41,7 +41,7 @@ const PROMPT_SHOWCASES: PromptShowcaseItem[] = [
     title: "Nascos student organisation web page",
     category: "UI / Full Stack",
     imageUrl: "https://res.cloudinary.com/wapbiprz/image/upload/v1796351924/NACOS_Nile___Computing_Students_Community_-_Google_Chrome_04_12_2026_03_33_04_lzktkh.png",
-    promptText: " A web page meant to bring the unity of students", 
+    promptText: "Design a modern landing page for NACOS Nile University's computing students community featuring coding workshops, hackathons, community onboarding, and social links.", 
     notes: "was done during a competition.",
   },
 ];
