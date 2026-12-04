@@ -1,4 +1,4 @@
-import { useState, type SVGProps } from "react";
+import { useState, type ElementType, type SVGProps } from "react";
 import { motion } from "framer-motion";
 import {
   Mail,
@@ -52,7 +52,7 @@ interface ContactChannel {
   handle: string;
   description: string;
   href: string;
-  icon: (props: SVGProps<SVGSVGElement>) => React.JSX.Element;
+  icon: ElementType<SVGProps<SVGSVGElement>>;
   copyValue?: string;
 }
 
