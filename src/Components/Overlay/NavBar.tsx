@@ -1,163 +1,250 @@
-import MyLogo from "../SVG/MyLogo.svg" 
-import { useState, useEffect, useRef } from "react"
-import { ChevronDown, ChevronUp, Menu, X } from 'lucide-react'
+import MyLogo from "../SVG/MyLogo.svg";
+import { useState, useEffect, useRef } from "react";
+import { ChevronDown, ChevronUp, Menu, X } from "lucide-react";
+
+const NAV_LINKS = [
+  { label: "Profile", href: "#about", id: "about" },
+  { label: "Projects", href: "#work", id: "work" },
+  { label: "Prompts", href: "#prompts", id: "prompts" },
+];
+
+const DROPDOWN_LINKS = [
+  { label: "Experience", href: "#experience", id: "experience" },
+  { label: "Contact Info", href: "#contact", id: "contact" },
+];
 
 export default function NavBar() {
   const [showDropdown, setShowDropdown] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  
-  // New States for tracking scroll direction
+  const [activeSection, setActiveSection] = useState<string>("");
   const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
 
+  const lastScrollYRef = useRef(0);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
 
-  const toggleDropdown = () => setShowDropdown((prev) => !prev);
-  const toggleMobileMenu = () => setIsMenuOpen((prev) => !prev);
-
-  const handleScrollLinkClick = () => {
+  const closeAllMenus = () => {
     setShowDropdown(false);
     setIsMenuOpen(false);
   };
 
-  // Scroll detection logic
+  // Smooth scroll handler that works reliably even with fixed navbar offset
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    const targetId = href.replace("#", "");
+    const element = document.getElementById(targetId);
+    closeAllMenus();
+
+    if (element) {
+      e.preventDefault();
+      element.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.pushState(null, "", href);
+      setActiveSection(targetId);
+    }
+  };
+
+  // Scroll direction hide/show + active section spy
   useEffect(() => {
-    const controlNavbar = () => {
+    const sectionIds = ["welcome", "about", "work", "prompts", "experience", "contact"];
+
+    const handleScroll = () => {
       const currentScrollY = window.scrollY;
 
-      // Always show navbar at the very top of the page
-      if (currentScrollY < 50) {
+      if (currentScrollY < 60) {
         setIsVisible(true);
-        setLastScrollY(currentScrollY);
-        return;
+      } else if (!isMenuOpen && !showDropdown) {
+        if (currentScrollY > lastScrollYRef.current + 6) {
+          setIsVisible(false);
+        } else if (currentScrollY < lastScrollYRef.current - 6) {
+          setIsVisible(true);
+        }
       }
 
-      // If user clicks a mobile menu link, keep navbar visible while it transitions
-      if (isMenuOpen || showDropdown) {
-        setLastScrollY(currentScrollY);
-        return;
-      }
+      lastScrollYRef.current = currentScrollY;
 
-      if (currentScrollY > lastScrollY) {
-        // Scrolling DOWN -> Hide Navbar
-        setIsVisible(false);
-      } else {
-        // Scrolling UP -> Show Navbar
-        setIsVisible(true);
+      // Highlight active section
+      const scrollMarker = currentScrollY + 180;
+      for (let i = sectionIds.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sectionIds[i]);
+        if (el && el.offsetTop <= scrollMarker) {
+          setActiveSection(sectionIds[i]);
+          break;
+        }
       }
-
-      setLastScrollY(currentScrollY);
     };
 
-    window.addEventListener("scroll", controlNavbar);
-    return () => window.removeEventListener("scroll", controlNavbar);
-  }, [lastScrollY, isMenuOpen, showDropdown]);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [isMenuOpen, showDropdown]);
 
-  // Close menus on click completely outside
+  // Close menus on outside click or Escape key
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setShowDropdown(false);
       }
-      if (isMenuOpen && mobileMenuRef.current && !mobileMenuRef.current.contains(event.target as Node)) {
+      if (
+        isMenuOpen &&
+        navRef.current &&
+        !navRef.current.contains(event.target as Node)
+      ) {
         setIsMenuOpen(false);
       }
     };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeAllMenus();
+    };
+
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [isMenuOpen]);
 
+  const linkPillClass = (id: string) =>
+    `font-frank text-xl xl:text-2xl font-bold tracking-wide rounded-xl border px-3.5 py-1.5 transition-all whitespace-nowrap shadow-md ${
+      activeSection === id
+        ? "border-amber-100 bg-amber-950 text-amber-100"
+        : "border-amber-200/80 bg-amber-800/45 text-white hover:bg-amber-900/70"
+    }`;
+
   return (
-    <nav 
-      ref={mobileMenuRef} 
-      className={`w-full bg-[#dda520]/90 lg:bg-[#dda520]/70 py-4 px-4 sm:px-8 fixed left-0 border-b border-amber-600/20 z-50 backdrop-blur-md transition-all duration-300 ${
-        isVisible ? "top-0" : "-top-24"
+    <nav
+      ref={navRef}
+      aria-label="Primary Navigation"
+      className={`fixed top-0 left-0 z-50 w-full border-b border-amber-700/35 bg-[#dda520]/90 px-4 py-3.5 sm:px-8 backdrop-blur-md shadow-md transition-transform duration-300 ${
+        isVisible ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      {/* Navbar Content Layout Grid */}
-      <div className="w-full grid grid-cols-3 items-center">
-        
-        {/* LEFT COLUMN: Desktop Links / Mobile Toggle */}
+      <div className="mx-auto grid max-w-6xl grid-cols-3 items-center">
+        {/* LEFT COLUMN: Mobile Menu Button / Desktop Primary Links */}
         <div className="flex items-center justify-start">
-          <button 
-            onClick={toggleMobileMenu} 
-            className="lg:hidden p-2 text-white hover:bg-amber-700/40 rounded-lg border border-amber-200/50 cursor-pointer"
-            aria-label="Toggle Menu"
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            aria-expanded={isMenuOpen}
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="lg:hidden inline-flex items-center justify-center rounded-xl border border-amber-200/70 bg-amber-800/45 p-2 text-white hover:bg-amber-900/70 transition cursor-pointer"
           >
-            {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
 
-          <div className="hidden lg:flex gap-6 items-center">
-            <a href="#profile" className="font-frank text-2xl font-semibold tracking-wide rounded-lg border border-amber-200 px-3 py-1 transition-colors hover:opacity-80 whitespace-nowrap shadow-lg text-white bg-amber-700/40">
-              Profile
-            </a>
-            <a href="#projects" className="font-frank text-2xl font-semibold tracking-wide rounded-lg border border-amber-200 px-3 py-1 hover:opacity-80 transition-colors whitespace-nowrap shadow-lg text-white bg-amber-700/40">
-              Projects
-            </a>
+          <div className="hidden lg:flex items-center gap-4">
+            {NAV_LINKS.slice(0, 2).map((link) => (
+              <a
+                key={link.id}
+                href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
+                className={linkPillClass(link.id)}
+              >
+                {link.label}
+              </a>
+            ))}
           </div>
         </div>
 
-        {/* CENTER COLUMN: Logo */}
-        <div className="flex justify-center items-center">
-          <a href="#welcome" onClick={handleScrollLinkClick} className="block transform hover:scale-105 transition-transform shrink-0">
-            <img 
-            src={MyLogo} 
-            alt="Logo" 
-            className="w-12 h-auto object-contain block" 
+        {/* CENTER COLUMN: Brand Logo */}
+        <div className="flex items-center justify-center">
+          <a
+            href="#welcome"
+            onClick={(e) => handleNavClick(e, "#welcome")}
+            aria-label="Back to top"
+            className="block shrink-0 rounded-xl p-1 transition-transform hover:scale-105"
+          >
+            <img
+              src={MyLogo}
+              alt="Frank Kator Logo"
+              className="block h-11 w-auto object-contain"
             />
           </a>
         </div>
 
-        {/* RIGHT COLUMN: Prompts & Dropdown */}
-        <div className="flex gap-6 items-center justify-end">
-          <div className="hidden lg:flex gap-6 items-center">
-            <a href="#prompts" className="font-frank text-2xl font-semibold tracking-wide rounded-lg border border-amber-200 px-3 py-1 hover:opacity-80 transition-colors whitespace-nowrap shadow-lg text-white bg-amber-700/40">
+        {/* RIGHT COLUMN: Prompts Link & More / Contact Dropdown */}
+        <div className="flex items-center justify-end gap-4">
+          <div className="hidden lg:flex items-center">
+            <a
+              href="#prompts"
+              onClick={(e) => handleNavClick(e, "#prompts")}
+              className={linkPillClass("prompts")}
+            >
               Prompts
             </a>
           </div>
-        
+
           <div ref={dropdownRef} className="relative inline-block text-left">
-            <button 
-              className="flex items-center gap-1 border border-amber-200 rounded-lg font-frank text-xl lg:text-2xl font-semibold tracking-wide px-3 py-1 transition-all cursor-pointer hover:opacity-80 whitespace-nowrap shadow-lg text-white bg-amber-700/40"
-              onClick={toggleDropdown}
+            <button
+              type="button"
+              onClick={() => setShowDropdown((prev) => !prev)}
+              aria-expanded={showDropdown}
+              aria-haspopup="menu"
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 font-frank text-lg sm:text-xl xl:text-2xl font-bold tracking-wide transition-all whitespace-nowrap shadow-md cursor-pointer ${
+                activeSection === "experience" || activeSection === "contact"
+                  ? "border-amber-100 bg-amber-950 text-amber-100"
+                  : "border-amber-200/80 bg-amber-800/45 text-white hover:bg-amber-900/70"
+              }`}
             >
-              <span className="hidden sm:inline">contact info</span>
-              <span className="sm:hidden">Contact</span>
-              {showDropdown ? <ChevronUp size={16} /> : <ChevronDown size={16} />}      
+              <span className="hidden sm:inline">More</span>
+              <span className="sm:hidden">Info</span>
+              {showDropdown ? (
+                <ChevronUp className="h-4 w-4" />
+              ) : (
+                <ChevronDown className="h-4 w-4" />
+              )}
             </button>
 
             {showDropdown && (
-              <div className="absolute right-0 mt-3 w-44 bg-[#dda520] rounded-xl shadow-xl border border-white/20 overflow-hidden z-50 py-1">
-                <div className="flex flex-col">
-                     <a href="#Contact Info" className="px-4 py-2 text-xl hover:bg-amber-600/50 text-white transition-colors font-frank font-semibold block uppercase" onClick={handleScrollLinkClick}>
-                     Contact Info
-                     </a>   
-                  <a href="#experience" className="px-4 py-2 text-xl hover:bg-amber-600/50 text-white transition-colors font-frank font-semibold block" onClick={handleScrollLinkClick}>
-                    Experience
-                  </a> 
-                </div>
+              <div
+                role="menu"
+                className="absolute right-0 mt-2.5 w-48 overflow-hidden rounded-2xl border border-amber-300/70 bg-[#dda520] py-1.5 shadow-xl z-50"
+              >
+                {DROPDOWN_LINKS.map((item) => (
+                  <a
+                    key={item.id}
+                    role="menuitem"
+                    href={item.href}
+                    onClick={(e) => handleNavClick(e, item.href)}
+                    className={`block px-4 py-2.5 font-frank text-lg font-bold transition-colors ${
+                      activeSection === item.id
+                        ? "bg-amber-950 text-amber-100"
+                        : "text-white hover:bg-amber-800/60"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                ))}
               </div>
             )}
           </div>
         </div>
-
       </div>
 
       {/* MOBILE DRAWER */}
       {isMenuOpen && (
-        <div className="lg:hidden absolute top-full left-0 w-full bg-[#dda520] border-t border-amber-600/30 shadow-2xl p-6 flex flex-col gap-4 z-40 transition-all duration-300">
-          <a href="#profile" onClick={handleScrollLinkClick} className="font-frank text-xl font-extrabold tracking-wide rounded-lg border border-amber-200 p-3 text-center transition-colors text-white bg-amber-700/40">
-            Profile
-          </a>
-          <a href="#projects" onClick={handleScrollLinkClick} className="font-frank text-xl font-extrabold tracking-wide rounded-lg border border-amber-200 p-3 text-center transition-colors text-white bg-amber-700/40">
-            Projects
-          </a>
-          <a href="#prompts" onClick={handleScrollLinkClick} className="font-frank text-xl font-extrabold tracking-wide rounded-lg border border-amber-200 p-3 text-center transition-colors text-white bg-amber-700/40">
-            Prompts
-          </a>
+        <div className="lg:hidden absolute top-full left-0 w-full border-t border-amber-700/40 bg-[#dda520] p-5 shadow-2xl flex flex-col gap-3 z-40">
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.id}
+              href={link.href}
+              onClick={(e) => handleNavClick(e, link.href)}
+              className={`rounded-xl border p-3 text-center font-frank text-lg font-bold tracking-wide transition-colors ${
+                activeSection === link.id
+                  ? "border-amber-100 bg-amber-950 text-amber-100"
+                  : "border-amber-200/80 bg-amber-800/45 text-white hover:bg-amber-900/70"
+              }`}
+            >
+              {link.label}
+            </a>
+          ))}
         </div>
       )}
-    </nav>       
+    </nav>
   );
 }
