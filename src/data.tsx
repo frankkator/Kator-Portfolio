@@ -29,7 +29,7 @@ export const projects: Project [] = [
     category: "Assisting page",
     description: " A page that helps in finding lost item in order to get a reward",
     tech: ["React", "Typescript", "tailwindcss", "Vite"],
-    demo: "https://my-work-psi-navy.vercel.app/",
+    demo: "https://my-work-inky-mu.vercel.app/",
     github: "https://github.com/frankkator/my-work",
     color: "green and milkly color",
     thumbnail: "https://res.cloudinary.com/wapbiprz/image/upload/v1795990260/found-it_-_Google_Chrome_29_11_2026_21_49_43_vwzttb.png", 
