@@ -62,7 +62,7 @@ const CONTACT_CHANNELS: ContactChannel[] = [
     label: "WhatsApp",
     handle: "+234 81X XXXX XXXX",
     description: "Fastest way to reach me for projects, collaborations, or quick chats.",
-    href: "https://wa.me/234856227462",
+    href: "https://wa.me/2348156227462",
     icon: MessageCircle,
   },
   {
